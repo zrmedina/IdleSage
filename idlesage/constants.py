@@ -1,0 +1,15 @@
+SKILL_NAMES = {
+    0: "Character",
+    1: "Mining",
+    2: "Smithing",
+    3: "Chopping",
+    4: "Fishing",
+    5: "Alchemy",
+    6: "Catching",
+    7: "Construction",
+    8: "Worship",
+    9: "Trapping",
+    10: "Cooking",
+    11: "Breeding",
+    12: "Laboratory",
+}
