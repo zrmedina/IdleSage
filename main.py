@@ -2,9 +2,48 @@ from rich.console import Console
 
 from idlesage.loader import SaveLoader
 from idlesage.save import SaveData
-from idlesage.parser.character import CharacterParser
+from idlesage.parser.account import AccountParser
+
+from idlesage.analyzers.character import CharacterAnalyzer
 
 console = Console()
+
+
+def print_character(character):
+
+    console.rule(f"[bold cyan]{character.class_name}")
+
+    console.print(f"Combat Level : {character.combat_level}")
+    console.print(f"AFK Target   : {character.afk_target}")
+    console.print(f"Cards        : {len(character.cards)} equipped")
+
+    if character.equipment:
+
+        console.print()
+        console.print("[bold]Equipment[/bold]")
+
+        console.print(f"Helmet : {character.equipment.helmet}")
+        console.print(f"Weapon : {character.equipment.weapon}")
+        console.print(f"Chest  : {character.equipment.chest}")
+        console.print(f"Pants  : {character.equipment.pants}")
+        console.print(f"Shoes  : {character.equipment.shoes}")
+        console.print(f"Tool   : {character.equipment.tool}")
+        console.print(f"Food   : {character.equipment.food}")
+
+    console.print()
+
+    analyzer = CharacterAnalyzer()
+    findings = analyzer.analyze(character)
+
+    if findings:
+
+        console.print("[bold yellow]Suggestions[/bold yellow]")
+
+        for finding in findings:
+
+            console.print(f" • {finding}")
+
+    console.print()
 
 
 def main():
@@ -13,31 +52,12 @@ def main():
 
     save = SaveData(raw)
 
-    parser = CharacterParser(save)
+    account = AccountParser(save).parse()
 
-    characters = parser.parse_all()
+    console.rule("[bold green]IdleSage[/bold green]")
 
-    console.rule("[bold cyan]IdleSage Characters")
-
-    for character in characters:
-
-        console.print()
-
-        console.print(
-            f"[bold]{character.class_name}[/bold]"
-        )
-
-        console.print(
-            f"Combat Level : {character.combat_level}"
-        )
-
-        console.print(
-            f"AFK Target   : {character.afk_target}"
-        )
-
-        console.print(
-            f"Cards        : {len(character.cards)} equipped"
-        )
+    for character in account.characters:
+        print_character(character)
 
 
 if __name__ == "__main__":

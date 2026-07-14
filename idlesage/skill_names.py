@@ -1,11 +1,9 @@
 SKILL_NAMES = [
-    "Character",
     "Mining",
     "Smithing",
     "Chopping",
     "Fishing",
-
-    # We'll verify these next
+    "Unknown4",
     "Unknown5",
     "Unknown6",
     "Unknown7",
@@ -14,7 +12,6 @@ SKILL_NAMES = [
     "Unknown10",
     "Unknown11",
     "Unknown12",
-
     "Unknown13",
     "Unknown14",
     "Unknown15",
@@ -24,4 +21,6 @@ SKILL_NAMES = [
     "Unknown19",
     "Unknown20",
     "Unknown21",
+    "Unknown22",
+    "Unknown23",
 ]

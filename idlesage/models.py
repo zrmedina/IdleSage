@@ -28,7 +28,7 @@ class Character:
 
     cards: list[str] = field(default_factory=list)
 
-    equipment: dict = field(default_factory=dict)
+    equipment: object | None = None
 
     raw: dict = field(default_factory=dict)
 

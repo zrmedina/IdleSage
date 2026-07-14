@@ -1,5 +1,6 @@
 from idlesage.models import Character
 from idlesage.parser.skills import SkillParser
+from idlesage.parser.equipment import EquipmentParser
 from idlesage.decoders.class_decoder import ClassDecoder
 from idlesage.decoder import Decoder
 from idlesage.save_view import SaveView
@@ -18,7 +19,7 @@ class CharacterParser:
         character = Character(index=index)
 
         # -----------------------------
-        # Character Class
+        # Class
         # -----------------------------
         class_id = self.view.character_value(
             "CharacterClass",
@@ -39,43 +40,39 @@ class CharacterParser:
         )
 
         # -----------------------------
-        # Levels / Skills
+        # Levels
         # -----------------------------
-        levels = self.view.character_array(
-            "Lv0",
-            index,
-        )
+        levels = self.view.character_array("Lv0", index)
+        exp = self.view.character_array("Exp0", index)
+        exp_req = self.view.character_array("ExpReq0", index)
 
-        exp = self.view.character_array(
-            "Exp0",
-            index,
-        )
-
-        exp_req = self.view.character_array(
-            "ExpReq0",
-            index,
-        )
-
-        if len(levels) > 0:
+        if levels:
             character.combat_level = levels[0]
 
-        if levels and exp and exp_req:
-            character.skills = SkillParser.parse(
-                levels,
-                exp,
-                exp_req,
-            )
+            skill_levels = levels[1:]
+            skill_exp = exp
+            skill_exp_req = exp_req[1:]
+
+            if (
+                len(skill_levels)
+                == len(skill_exp)
+                == len(skill_exp_req)
+            ):
+                character.skills = SkillParser.parse(
+                    skill_levels,
+                    skill_exp,
+                    skill_exp_req,
+                )
 
         # -----------------------------
-        # Equipped Cards
+        # Cards
         # -----------------------------
         cards = self.view.character_array(
             "CardEquip",
             index,
         )
 
-        if cards:
-            character.cards = Decoder.cards(cards)
+        character.cards = Decoder.cards(cards)
 
         # -----------------------------
         # Equipment
@@ -83,18 +80,19 @@ class CharacterParser:
         equipment = self.view.character_value(
             "EquipOrder",
             index,
-            {},
+            None,
         )
 
-        character.equipment = equipment
+        if equipment is not None:
+            character.equipment = EquipmentParser.parse(
+                equipment
+            )
 
         return character
 
     def parse_all(self):
 
-        characters = []
-
-        for i in range(8):
-            characters.append(self.parse(i))
-
-        return characters
+        return [
+            self.parse(i)
+            for i in range(8)
+        ]
