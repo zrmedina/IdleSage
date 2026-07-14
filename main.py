@@ -5,6 +5,7 @@ from idlesage.save import SaveData
 from idlesage.parser.account import AccountParser
 
 from idlesage.audit.audit import Audit
+from idlesage.reports.account import AccountReport
 
 console = Console()
 
@@ -43,8 +44,25 @@ def main():
 
     console.rule("[bold green]IdleSage[/bold green]")
 
+    report = AccountReport()
+
+    report.print(account)
+
+    console.print()
+
     for character in account.characters:
-        print_character(character)
+
+        console.rule(
+            f"[cyan]{character.class_name}"
+        )
+
+        console.print(
+            f"Combat Level : {character.combat_level}"
+        )
+
+        console.print(
+            f"AFK Target   : {character.afk_target}"
+        )
 
     audit = Audit()
 
