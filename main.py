@@ -4,7 +4,7 @@ from idlesage.loader import SaveLoader
 from idlesage.save import SaveData
 from idlesage.parser.account import AccountParser
 
-from idlesage.analyzers.character import CharacterAnalyzer
+from idlesage.audit.audit import Audit
 
 console = Console()
 
@@ -32,19 +32,6 @@ def print_character(character):
 
     console.print()
 
-    analyzer = CharacterAnalyzer()
-    findings = analyzer.analyze(character)
-
-    if findings:
-
-        console.print("[bold yellow]Suggestions[/bold yellow]")
-
-        for finding in findings:
-
-            console.print(f" • {finding}")
-
-    console.print()
-
 
 def main():
 
@@ -58,6 +45,24 @@ def main():
 
     for character in account.characters:
         print_character(character)
+
+    audit = Audit()
+
+    findings = audit.run(account)
+
+    console.rule("[bold yellow]Account Audit")
+
+    for finding in findings:
+
+        console.print(
+            f"[{finding.severity}] {finding.title}"
+        )
+
+        console.print(
+            f"  {finding.description}"
+        )
+
+        console.print()
 
 
 if __name__ == "__main__":
